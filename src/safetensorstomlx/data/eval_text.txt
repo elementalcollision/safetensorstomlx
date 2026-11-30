@@ -1,0 +1,36 @@
+The harbour wakes before the town does. By half past five the first trawler has cleared the breakwater, its wake folding the reflections of the street lamps into long copper ribbons. Gulls follow it out as far as the green buoy and then give up, circling back to argue over the bins behind the fish market. On the quay a man in a yellow jacket checks the tide table pinned inside the harbourmaster's window, although he has known the times by heart since he was twelve. High water is at 7:42, a spring tide, and the old slipway will be under a metre of grey water by breakfast.
+
+Tides are easier to predict than most people expect. The Moon pulls on the ocean a little more strongly on the side of the Earth that faces it than on the far side, and that difference in pull stretches the water into two bulges. As the Earth turns beneath them, most coasts pass through both bulges each day, which is why many places see two high tides roughly twelve hours and twenty-five minutes apart. The Sun adds its own, smaller stretch. When Sun and Moon line up, at new and full moon, the two effects add together and the range between high and low water is largest; these are spring tides, and the name has nothing to do with the season. A week later, when the Sun and Moon pull at right angles, the range shrinks to a neap tide.
+
+The local shape of the coast then changes everything. A narrow estuary can funnel the incoming water into a bore that runs upstream as a single wave, while an enclosed sea such as the Mediterranean barely moves at all. Harbour authorities therefore do not calculate tides from first principles. They record the water level for a year or more, break the record into a few dozen regular cycles, and use those cycles to forecast the level for decades ahead. The method has been in use for well over a century and still works to within a few centimetres on a calm day.
+
+"You're late," said Marta, without looking up from the engine.
+
+"The ferry was late," said Tomás. "I was on time for the ferry."
+
+She wiped her hands on a rag that was dirtier than her hands. "The pump is fine. It's the float switch. It sticks when the bilge water gets oily, so the pump never knows it should start."
+
+"Can you clean it?"
+
+"I can clean it today. Next month it will stick again. We should replace it with the sealed type, the one with no moving arm." She held up a small black cylinder. "Forty euros. Cheaper than sinking."
+
+He laughed, and then saw that she was not joking, and stopped.
+
+Keeping a small boat in good order is mostly a matter of routine. Before each trip, check the fuel level and the oil, and run the bilge pump for a few seconds to confirm that it works. Look at the weather forecast twice: once the evening before and again in the morning, because coastal forecasts change quickly. Tell someone ashore where you are going and when you expect to return. Carry a handheld radio in a waterproof pouch, and keep the lifejackets where they can be reached without moving anything else. After the trip, rinse salt off the engine with fresh water, close the fuel valve, and write down anything that sounded or felt wrong while it is still fresh in your memory.
+
+The same habit of writing things down is what turns a hobby into a craft. A logbook does not need to be elaborate. Date, crew, wind, sea state, hours run, fuel used, and a line or two of notes are enough. Over a season the pattern appears on its own: the engine that uses a little more oil each month, the mooring line that chafes in a south-westerly, the forecast that is reliably too optimistic about the afternoon. None of these would be obvious from any single day.
+
+Computers face a similar problem when they store numbers. A neural network may contain billions of weights, and each one is normally kept as a sixteen-bit floating-point value. Storing them with fewer bits saves memory and makes the model faster, because moving data from memory is often slower than doing the arithmetic. The simplest scheme groups the weights, say sixty-four at a time, and stores each group as small integers together with one scale and one offset. Four bits per weight is a common choice: the model shrinks to roughly a quarter of its original size, and in many cases the answers it gives barely change. Push to three or two bits and the errors start to accumulate, especially in the layers that the rest of the network depends on most.
+
+A careful engineer therefore measures before deciding. One useful measure is perplexity, which asks how surprised the model is by each next word of a known text. Lower is better, and the absolute number depends heavily on the text, so the comparison that matters is between versions of the same model on the same passage. If the four-bit version is only a fraction of a percent worse than the original while running twice as fast, it is usually the better choice. If it is several percent worse, a mixed scheme that keeps more bits in the most sensitive layers may recover most of the loss for a small cost in size.
+
+By eight o'clock the water has covered the slipway and the trawler is a white speck near the horizon. The café on the corner has put out its chairs, the bakery van has come and gone, and a group of children in matching blue jumpers is being counted onto a bus. Marta closes the engine hatch, writes "float switch, replace, 40" in the log, and goes to find coffee. Tomás stays on deck a little longer, watching the gulls, trying to remember whether high water was at 7:42 or 7:24.
+
+Some figures from the season, for the record. The boat ran for 212 hours between April and October and used 1,130 litres of diesel, a little over five litres an hour. The engine oil was changed three times. There were 41 trips, of which 6 were cut short by weather and 2 by mechanical problems: a split fuel line in June and the float switch in September. The longest trip lasted eleven hours; the shortest, twenty minutes, ended when a passenger remembered that he had left his car running at the top of the quay.
+
+def tide_height(hours, mean=2.1, amplitude=1.6, period=12.42):
+    """A rough single-cycle tide model, in metres."""
+    import math
+    return mean + amplitude * math.cos(2 * math.pi * hours / period)
+
+Models like the one above are useful for intuition and useless for navigation. The real forecast combines many such cycles with different periods and amplitudes, and every harbour has its own mix. That is the general lesson: a simple model explains why something happens, and a measured one tells you what will happen. It is worth knowing which of the two you are holding.
