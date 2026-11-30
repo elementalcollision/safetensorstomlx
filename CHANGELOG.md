@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-11-30)
 
 This is a complete rewrite. Version 0.1 wrote a custom `.mlx` format that no MLX tool could load. Its "optimisation" only cast tensors between dtypes. It did not work with current MLX:
 
