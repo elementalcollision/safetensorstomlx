@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15 # GitHub-hosted Apple Silicon
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --locked --extra vlm --python ${{ matrix.python-version }}
+
+      - name: Lint
+        run: uv run ruff check
+
+      - name: Format check
+        run: uv run ruff format --check
+
+      - name: MLX device (informational)
+        run: |
+          uv run python -c "import mlx.core as mx; print('default device:', mx.default_device()); print('metal available:', mx.metal.is_available())"
+
+      - name: Test
+        env:
+          ST2MLX_TEST_DEVICE: cpu # Metal is not guaranteed on hosted runners
+        run: uv run pytest
